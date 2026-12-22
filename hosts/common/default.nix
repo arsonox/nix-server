@@ -69,12 +69,12 @@
   # Enable log rotation and configure journald
   services.logrotate.enable = true;
   services.journald = {
-    storage = "volatile"; # Store logs in memory
     upload.enable = false; # Disable remote log upload (the default)
-    extraConfig = ''
-      SystemMaxUse=500M
-      SystemMaxFileSize=50M
-    '';
+    settings.Journal = {
+      Storage = "volatile"; # Store logs in memory
+      SystemMaxUse = "500M";
+      SystemMaxFileSize = "50M";
+    };
   };
 
   networking.firewall = {

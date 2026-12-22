@@ -5,11 +5,11 @@
 
 {
   services.journald = {
-    storage = lib.mkForce "persistent";
-    extraConfig = lib.mkForce ''
-      SystemMaxUse=2G
-      SystemMaxFileSize=200M
-      MaxRetentionSec=1month
-    '';
+    settings.Journal = {
+      Storage = lib.mkForce "persistent";
+      SystemMaxUse = lib.mkForce "2G";
+      SystemMaxFileSize = lib.mkForce "200M";
+      MaxRetentionSec = "1month";
+    };
   };
 }
