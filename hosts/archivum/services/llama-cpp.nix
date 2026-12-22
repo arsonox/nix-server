@@ -13,7 +13,8 @@
       port = 8084;
       n-gpu-layers = 99;
       ctx-size = 8192;
-      mlock = true;
+      # llama-server 1.0 replaced --mlock with --load-mode
+      load-mode = "mmap+mlock";
     };
   };
 
